@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Unit Converter - Joshua</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      text-align: center;
+    }
+    input, select, button {
+      padding: 8px;
+      margin: 10px;
+      font-size: 16px;
+    }
+    button {
+      cursor: pointer;
+    }
+    h1 {
+      color: #003366;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Simple Unit Converter</h1>
+
+<input type="number" id="value" placeholder="Enter value">
+
+<br>
+
+<select id="fromUnit">
+  <option value="m">Meters</option>
+  <option value="km">Kilometers</option>
+  <option value="cm">Centimeters</option>
+</select>
+
+to
+
+<select id="toUnit">
+  <option value="m">Meters</option>
+  <option value="km">Kilometers</option>
+  <option value="cm">Centimeters</option>
+</select>
+
+<br>
+
+<button onclick="convert()">Convert</button>
+
+<h2 id="result"></h2>
+
+<script>
+function convert() {
+  let value = parseFloat(document.getElementById("value").value);
+  let from = document.getElementById("fromUnit").value;
+  let to = document.getElementById("toUnit").value;
+
+  if (isNaN(value)) {
+    document.getElementById("result").innerText = "Enter a valid number.";
+    return;
+  }
+
+  // Convert everything to meters first
+  let meters;
+
+  if (from === "m") meters = value;
+  if (from === "km") meters = value * 1000;
+  if (from === "cm") meters = value / 100;
+
+  // Convert meters to target unit
+  let output;
+
+  if (to === "m") output = meters;
+  if (to === "km") output = meters / 1000;
+  if (to === "cm") output = meters * 100;
+
+  document.getElementById("result").innerText =
+    value + " " + from + " = " + output + " " + to;
+}
+</script>
+
+</body>
+</html>
